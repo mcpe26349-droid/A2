@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANG CHỦ CHÍNH THỨC A2-K51-PTT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b0719, #1f163c, #122138);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 80px 15px 60px;
+        }
+
+        /* Hiệu ứng đốm sáng nền chuyển động */
+        .ambient-light {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            animation: floatLight 8s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .light-1 {
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 0, 128, 0.35);
+            top: -5%;
+            left: -5%;
+        }
+
+        .light-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 225, 255, 0.3);
+            bottom: -5%;
+            right: -5%;
+            animation-delay: 2.5s;
+        }
+
+        .light-3 {
+            width: 220px;
+            height: 220px;
+            background: rgba(138, 43, 226, 0.35);
+            top: 40%;
+            left: 55%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatLight {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -30px) scale(1.15); }
+        }
+
+        /* Thanh Menu sáng tạo phía trên */
+        .navbar {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            max-width: 95%;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #ff007f, #ff7eb3);
+            color: #fff;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #42e695;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #42e695;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #d8d8e8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 126, 179, 0.3);
+        }
+
+        /* Khung Profile chính */
+        .profile-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 680px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 28px;
+            padding: 45px 38px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Huy hiệu lớp */
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ff9ec7;
+            margin-bottom: 18px;
+        }
+
+        /* Dòng tiêu đề chính */
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            line-height: 1.35;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff7eb3, #ff758c, #ffd166, #42e695, #3bb2b8, #ff7eb3);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowFlow 5s ease infinite;
+        }
+
+        @keyframes rainbowFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Dòng chữ nhỏ phía dưới */
+        .slogan {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #a8dadc;
+            margin-bottom: 26px;
+            letter-spacing: 0.8px;
+        }
+
+        /* Khối nội dung động theo Menu */
+        .tab-content {
+            display: none;
+            animation: fadeEffect 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeEffect {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Đoạn văn giới thiệu */
+        .intro-box {
+            background: rgba(0, 0, 0, 0.22);
+            border-left: 4px solid #ff4d94;
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 32px;
+            text-align: justify;
+            line-height: 1.75;
+            font-size: 0.98rem;
+            color: #ececf4;
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.03);
+        }
+
+        .intro-box strong {
+            color: #ff85b3;
+            font-weight: 700;
+        }
+
+        /* Thẻ thông tin phụ khi bấm Menu */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-item h4 {
+            font-size: 0.85rem;
+            color: #42e695;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .info-item p {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            line-height: 1.5;
+        }
+
+        /* Nút chính: Trang Chính Thức Mới A2K51PTT */
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 34px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff007f, #ff5e62, #ff007f);
+            background-size: 200% auto;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 0, 127, 0.45);
+            transition: all 0.35s ease;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-main:hover {
+            background-position: right center;
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(255, 0, 127, 0.7);
+        }
+
+        /* Nút nhỏ ở góc phải: Trang Cũ (Lưu Giữ kỷ Niệm) */
+        .btn-archive {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 99;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #d0d0e0;
+            text-decoration: none;
+            background: rgba(20, 20, 35, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-archive:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #42e695;
+            transform: translateY(-2px);
+        }
+
+        /* Tối ưu hiển thị trên điện thoại */
+        @media (max-width: 600px) {
+            body {
+                padding: 85px 12px 70px;
+            }
+            .navbar {
+                padding: 6px 10px;
+                gap: 6px;
+            }
+            .nav-brand {
+                font-size: 0.78rem;
+                padding: 5px 10px;
+            }
+            .nav-btn {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+            .profile-container {
+                padding: 32px 20px;
+                border-radius: 22px;
+            }
+            h1 {
+                font-size: 1.45rem;
+            }
+            .slogan {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+            .intro-box {
+                padding: 16px 18px;
+                font-size: 0.9rem;
+                text-align: left;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn-main {
+                width: 100%;
+                padding: 15px 20px;
+                font-size: 0.95rem;
+            }
+            .btn-archive {
+                bottom: 12px;
+                right: 12px;
+                font-size: 0.72rem;
+                padding: 8px 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Đốm sáng nền -->
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+    <div class="ambient-light light-3"></div>
+
+    <!-- Menu Sáng Tạo -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="status-dot"></span>
+            A2-K51
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn active" onclick="switchTab('gioithieu', this)">Giới Thiệu</button>
+            <button class="nav-btn" onclick="switchTab('tinh thần', this)">Tinh Thần A2</button>
+            <button class="nav-btn" onclick="switchTab('thayco', this)">GVCN</button>
+        </div>
+    </nav>
+
+    <!-- Khung Nội Dung Chính -->
+    <main class="profile-container">
+        <div class="badge">THPT Phan Thúc Trực • Khóa 51</div>
+        <h1>TRANG CHỦ CHÍNH THỨC A2-K51-PTT</h1>
+        <p class="slogan">Hoà đồng và vui vẻ</p>
+
+        <!-- Tab 1: Giới thiệu chính -->
+        <div id="gioithieu" class="tab-content active">
+            <div class="intro-box">
+                Chào mừng bạn đến với ngôi nhà chung của tập thể <strong>A2 - K51</strong> dưới sự dìu dắt tận tâm và đầy nhiệt huyết của <strong>thầy chủ nhiệm Song</strong>. Không chỉ là một lớp học, A2-K51 còn là một gia đình gắn kết nơi mỗi thành viên đều mang một màu sắc riêng biệt nhưng luôn hòa chung nhịp đập đoàn kết, hết mình trong học tập và bùng nổ trong mọi phong trào. Dưới sự đồng hành của thầy Song, từng khoảnh khắc thanh xuân tại mái trường Phan Thúc Trực của chúng mình đều trở thành những kỷ niệm rực rỡ và đáng tự hào nhất!
+            </div>
+        </div>
+
+        <!-- Tab 2: Tinh thần A2 -->
+        <div id="tinh thần" class="tab-content">
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>🔥 Nhiệt Huyết</h4>
+                    <p>Luôn tiên phong, cháy hết mình trong các hoạt động văn nghệ, thể thao và phong trào của đoàn trường.</p>
+                </div>
+                <div class="info-item">
+                    <h4>🤝 Đoàn Kết</h4>
+                    <p>Sẵn sàng sẻ chia, hỗ trợ nhau vượt qua mọi bài kiểm tra khó nhằn và lưu giữ trọn vẹn tình bạn tuổi học trò.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: GVCN -->
+        <div id="thayco" class="tab-content">
+            <div class="intro-box" style="text-align: center;">
+                <strong>Thầy Chủ Nhiệm: Thầy Song</strong><br><br>
+                Người thuyền trưởng tận tụy luôn đồng hành, định hướng và truyền lửa cho tập thể A2-K51 trên hành trình chinh phục tri thức và trưởng thành mỗi ngày.
+            </div>
+        </div>
+
+        <!-- Nút chuyển tới trang mới -->
+        <a href="https://eclectic-profiterole-7ce55f.netlify.app/" class="btn-main">
+            🚀 Trang Chính Thức Mới A2K51PTT
+        </a>
+    </main>
+
+    <!-- Nút nhỏ góc phải chuyển tới trang cũ -->
+    <a href="https://sites.google.com/view/a2k51-ptt-ba-san-fifai/trang-ch%E1%BB%A7" class="btn-archive">
+        ⏳ Trang Cũ (Lưu Giữ kỷ Niệm)
+    </a>
+
+    <script>
+        function switchTab(tabId, btnElement) {
+            // Ẩn tất cả các tab
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Bỏ trạng thái active ở các nút menu
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Hiển thị tab được chọn
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
